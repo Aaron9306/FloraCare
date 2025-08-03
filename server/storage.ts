@@ -194,6 +194,7 @@ export class MemStorage implements IStorage {
       id, 
       createdAt: new Date(),
       lastWatered: insertPlant.lastWatered || null,
+      status: insertPlant.status || "healthy",
     };
     this.plants.set(id, plant);
     return plant;
@@ -227,7 +228,13 @@ export class MemStorage implements IStorage {
 
   async createTask(insertTask: InsertTask): Promise<Task> {
     const id = randomUUID();
-    const task: Task = { ...insertTask, id, createdAt: new Date() };
+    const task: Task = { 
+      ...insertTask, 
+      id, 
+      createdAt: new Date(),
+      description: insertTask.description || null,
+      completed: insertTask.completed || false,
+    };
     this.tasks.set(id, task);
     return task;
   }
